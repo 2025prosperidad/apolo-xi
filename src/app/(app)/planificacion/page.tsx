@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { Topbar } from "@/components/topbar";
 import { ClipboardList, CalendarRange, ChevronRight } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { getContratos, getCampanas } from "@/lib/queries";
 
 export default async function PlanificacionPage() {
-  const [contratos, campanas] = await Promise.all([
-    prisma.contrato.count(),
-    prisma.campana.count(),
+  const [contratosList, campanasList] = await Promise.all([
+    getContratos(),
+    getCampanas(),
   ]);
+
+  const contratos = contratosList.length;
+  const campanas = campanasList.length;
 
   const items = [
     {

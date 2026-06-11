@@ -1,9 +1,7 @@
-import type {
-  EstadoContrato,
-  TipoTrabajo,
-  UsoSemilla,
-  CategoriaSemilla,
-} from "@/generated/prisma";
+type EstadoContrato = "BORRADOR" | "COMPLETA" | "FINALIZADO";
+type TipoTrabajo = string;
+type UsoSemilla = "SEMILLA_H" | "PARENTAL" | "GRANO";
+type CategoriaSemilla = "FUNDACION" | "BASICA" | "REGISTRADA" | "CERTIFICADA";
 
 export const estadoLabel: Record<EstadoContrato, string> = {
   BORRADOR: "Borrador",

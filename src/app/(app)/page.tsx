@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { Topbar } from "@/components/topbar";
 import { modulos } from "@/lib/modulos";
-import { prisma } from "@/lib/prisma";
+import { getContratos, getCampanas } from "@/lib/queries";
 import { ArrowRight } from "lucide-react";
 import { formatHa } from "@/lib/utils";
 
 export default async function MenuPage() {
-  const [totalContratos, areaAgg, campana] = await Promise.all([
-    prisma.contrato.count(),
-    prisma.contrato.aggregate({ _sum: { areaContrato: true } }),
-    prisma.campana.findFirst({ where: { activa: true } }),
-  ]);
+  const contratos = await getContratos();
+  const campanas = await getCampanas();
+
+  const totalContratos = contratos.length;
+  const areaAgg = contratos.reduce((sum, c) => sum + c.areaContrato, 0);
+  const campana = campanas[0];
 
   return (
     <>
@@ -31,7 +32,7 @@ export default async function MenuPage() {
               <Stat label="Contratos" value={totalContratos.toString()} />
               <Stat
                 label="Área planificada"
-                value={formatHa(areaAgg._sum.areaContrato ?? 0)}
+                value={formatHa(areaAgg)}
               />
               <Stat label="Campaña activa" value={campana?.nombre ?? "—"} />
             </div>

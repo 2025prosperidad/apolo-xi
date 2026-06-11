@@ -5,7 +5,7 @@ import {
   getCultivos,
   getClientes,
   getHibridos,
-  getCampanas,
+  getCampanas as getMockCampanas,
   getLotes,
 } from "./mock-data";
 
@@ -26,12 +26,16 @@ export async function getCatalogos() {
     cultivos: getCultivos(),
     clientes: getClientes(),
     hibridos: getHibridos(),
-    campanas: getCampanas(),
+    campanas: getMockCampanas(),
   };
 }
 
 export async function getLotesDisponibles() {
   return getLotes();
+}
+
+export async function getCampanas() {
+  return getMockCampanas();
 }
 
 export async function getResumenCampana() {
