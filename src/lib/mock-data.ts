@@ -1,13 +1,13 @@
 // Datos de prueba - sin base de datos
 // Para un demo/showcase de APOLO XI
 
-export type Contrato = {
+type ContratoBase = {
   id: string;
   codigo: string;
   fechaRegistro: Date;
   estado: "BORRADOR" | "COMPLETA" | "FINALIZADO";
   tipoTrabajo: string;
-  uso: string;
+  uso: "SEMILLA_H" | "PARENTAL" | "GRANO";
   areaContrato: number;
   cultivoId: string;
   hibridoId: string;
@@ -16,8 +16,15 @@ export type Contrato = {
   ratioHembraMacho?: string;
   distanciaAislamiento?: number;
   densidad?: number;
-  categoria?: string;
+  categoria?: "FUNDACION" | "BASICA" | "REGISTRADA" | "CERTIFICADA";
   asignaciones: Asignacion[];
+};
+
+export type Contrato = ContratoBase & {
+  cultivo: Cultivo;
+  hibrido: Hibrido;
+  cliente: Cliente;
+  campana?: Campana;
 };
 
 export type Asignacion = {
@@ -179,14 +186,14 @@ const campana: Campana = {
 };
 
 // Contratos - datos reales de capturas de APOLO XI
-export const contratos: Contrato[] = [
+export const contratos: ContratoBase[] = [
   {
     id: "con1",
     codigo: "AAG-2025-08",
     fechaRegistro: new Date("2025-02-18"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 585,
     cultivoId: "c1",
     hibridoId: "h1",
@@ -195,7 +202,7 @@ export const contratos: Contrato[] = [
     ratioHembraMacho: "4:1",
     distanciaAislamiento: 200,
     densidad: 65000,
-    categoria: "Certificada",
+    categoria: "CERTIFICADA",
     asignaciones: [
       {
         id: "as1",
@@ -214,7 +221,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2025-02-18"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 470,
     cultivoId: "c1",
     hibridoId: "h1",
@@ -230,7 +237,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2025-02-17"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 100,
     cultivoId: "c1",
     hibridoId: "h2",
@@ -244,7 +251,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2025-02-17"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 210,
     cultivoId: "c1",
     hibridoId: "h1",
@@ -258,7 +265,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2025-02-13"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de variedad",
-    uso: "Grano",
+    uso: "GRANO",
     areaContrato: 100,
     cultivoId: "c4",
     hibridoId: "h7",
@@ -272,7 +279,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2025-01-28"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 3,
     cultivoId: "c2",
     hibridoId: "h6",
@@ -286,7 +293,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2025-01-28"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 3,
     cultivoId: "c2",
     hibridoId: "h6",
@@ -300,7 +307,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2025-01-23"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de línea A",
-    uso: "Parental",
+    uso: "PARENTAL",
     areaContrato: 3,
     cultivoId: "c3",
     hibridoId: "h8",
@@ -314,7 +321,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-12-05"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 100,
     cultivoId: "c2",
     hibridoId: "h5",
@@ -340,7 +347,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-12-04"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 50,
     cultivoId: "c2",
     hibridoId: "h4",
@@ -366,7 +373,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-11-24"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de variedad",
-    uso: "Parental",
+    uso: "PARENTAL",
     areaContrato: 3,
     cultivoId: "c2",
     hibridoId: "h5",
@@ -388,7 +395,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-10-29"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 210,
     cultivoId: "c2",
     hibridoId: "h3",
@@ -410,7 +417,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-11-07"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 200,
     cultivoId: "c2",
     hibridoId: "h5",
@@ -432,7 +439,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-10-10"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 225,
     cultivoId: "c1",
     hibridoId: "h1",
@@ -455,7 +462,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-10-10"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 90,
     cultivoId: "c1",
     hibridoId: "h2",
@@ -477,7 +484,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-09-23"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 100,
     cultivoId: "c2",
     hibridoId: "h5",
@@ -491,7 +498,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-09-21"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 100,
     cultivoId: "c2",
     hibridoId: "h5",
@@ -505,7 +512,7 @@ export const contratos: Contrato[] = [
     fechaRegistro: new Date("2024-08-12"),
     estado: "COMPLETA",
     tipoTrabajo: "Producción de híbrido",
-    uso: "Semilla.H",
+    uso: "SEMILLA_H",
     areaContrato: 75,
     cultivoId: "c2",
     hibridoId: "h5",
@@ -523,12 +530,25 @@ export const contratos: Contrato[] = [
   },
 ];
 
+function enriquecerContrato(c: any): Contrato {
+  return {
+    ...c,
+    cultivo: cultivos.find((cu) => cu.id === c.cultivoId) || cultivos[0],
+    hibrido: hibridos.find((h) => h.id === c.hibridoId) || hibridos[0],
+    cliente: clientes.find((cl) => cl.id === c.clienteId) || clientes[0],
+    campana: c.campanaId === campana.id ? campana : undefined,
+  };
+}
+
 export function getContratos(): Contrato[] {
-  return contratos.sort((a, b) => b.fechaRegistro.getTime() - a.fechaRegistro.getTime());
+  return contratos
+    .map(enriquecerContrato)
+    .sort((a, b) => b.fechaRegistro.getTime() - a.fechaRegistro.getTime());
 }
 
 export function getContrato(id: string): Contrato | undefined {
-  return contratos.find((c) => c.id === id);
+  const c = contratos.find((c) => c.id === id);
+  return c ? enriquecerContrato(c) : undefined;
 }
 
 export function getCultivos(): Cultivo[] {
